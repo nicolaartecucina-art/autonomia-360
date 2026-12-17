@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Crea una scheda per i social | Autonomia 360</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--green:#095e48;--ink:#172e2b;--muted:#415e57;--sand:#f8f6ef;--line:#cbd5ca}
+body{margin:0;color:var(--ink);background:var(--sand);font:1.04rem/1.53 system-ui,sans-serif}
+h1,h2,p{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.1;letter-spacing:-.03em}
+h1{font-size:clamp(2.2rem,4.2vw,3.8rem);max-width:22ch;margin:.4rem 0 1rem}
+h2{font-size:1.9rem;margin-bottom:.6rem}
+a{color:var(--green);font-weight:700;text-decoration-thickness:2px;text-underline-offset:.2em}
+:focus-visible{outline:4px solid #6335cb;outline-offset:4px}
+.wrap{width:min(72rem,93%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:2.4rem 0 1.4rem}
+header p{max-width:66ch}
+.edition{color:var(--green);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.83rem}
+.art{width:clamp(7rem,20vw,14rem);min-width:7rem;transform:rotate(-8deg)}
+nav,.actions{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+nav{margin:0 0 1.3rem;gap:1.4rem}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+main{display:grid;grid-template-columns:1fr .95fr;gap:clamp(.9rem,2vw,1.7rem);align-items:start}
+.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:1.1rem;padding:clamp(1.05rem,2.4vw,2rem)}
+#preview{background:#e5f1e8;border-color:#accbbb}
+.small{font-size:.96rem;color:var(--muted)}
+label{display:block;font-weight:720;margin:1.15rem 0 .38rem}
+label+p{margin-bottom:.46rem}
+select,textarea,button{font:inherit;border:1.5px solid #68837a;border-radius:.58rem;padding:.7rem .8rem;min-height:48px;color:inherit;background:white}
+select,textarea{width:100%;display:block}
+textarea{resize:vertical;min-height:5rem;line-height:1.5}
+textarea::placeholder{color:#576c67;opacity:1}
+button{font-weight:690;cursor:pointer;color:var(--green);overflow-wrap:anywhere}
+button.primary{color:white;background:var(--green);border-color:var(--green)}
+button.danger{color:#8e2c14;border-color:#a34527}
+button:hover{box-shadow:inset 0 0 0 2px currentColor}
+.actions{margin-top:1rem}
+[hidden],#paper{display:none!important}
+.confirm{padding:1rem;background:#fff4e8;margin-top:.7rem;border-left:4px solid #bd4a20}
+.feedback:not(:empty){font-weight:650;margin-top:.7rem}
+.notice{padding-top:1.25rem;border-top:1px solid #accbbb;margin-top:1.3rem}
+.return{margin-top:1.1rem;display:inline-block}
+footer{padding:1.5rem 0 2.8rem}
+@media(max-width:54rem){main{grid-template-columns:1fr}.art{display:none}header{padding-top:1.5rem}nav{gap:.65rem 1rem}}
+@media(max-width:28rem){button{width:100%}.wrap{width:95%}.panel{padding:.92rem}}
+@media print{
+  @page{margin:18mm}
+  body{font:12pt/1.48 sans-serif;background:#fff;color:black}
+  .wrap{width:100%}
+  header,nav,footer,#sampleStatus,#edit,#preview,noscript{display:none!important}
+  main,#paper{display:block!important}
+  #paper{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div>
+  <p class="edition">Autonomia 360 &nbsp; / &nbsp; Studio creativo</p>
+  <h1>Da un’idea a una scheda social</h1>
+  <p>Scegli il formato e scrivi o detta gli appunti con la tastiera del dispositivo. Parti anche da una sola idea. L’anteprima si aggiorna mentre scrivi.</p>
+ </div>
+ <svg class="art" viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+  <circle cx="158" cy="68" r="52" fill="#ff8043"/>
+  <path d="M25 119Q70 5 154 42L123 139 16 147Z" fill="#3fac71"/>
+  <path d="M11 92C48 140 133 32 91 23S60 173 151 153Q183 146 226 90" fill="none" stroke="#172e2b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M128 118L203 81 198 139Z" fill="#f3cc5d"/>
+ </svg>
+</header>
+<noscript>Per comporre la scheda, apri questo file in un browser con JavaScript attivo. Una semplice anteprima del file potrebbe non bastare.</noscript>
+<nav aria-label="Vai alla sezione">
+ <a href="#edit">Vai ai campi</a>
+ <a href="#preview">Vai all’anteprima</a>
+ <button type="button" id="sample">Prova un esempio</button>
+</nav>
+<p id="sampleStatus" role="status"></p>
+<main>
+ <section id="edit" class="panel" tabindex="-1" aria-labelledby="fieldsTitle">
+  <h2 id="fieldsTitle">I tuoi appunti</h2>
+  <p class="small">Tutti i campi sono facoltativi. Se ne lasci uno vuoto, troverai un promemoria nella scheda.</p>
+  <div id="inputs">
+   <label for="format">Formato</label>
+   <select id="format" autocomplete="off">
+    <option value="">Da scegliere</option><option>Carosello</option><option>Reel</option><option>Post</option><option>Altro</option>
+   </select>
+   <label for="goal">Che cosa vuoi raccontare?</label>
+   <textarea id="goal" autocomplete="off" spellcheck="false" rows="2" placeholder="Mostrare come nasce un quadro."></textarea>
+   <label for="audience">A chi ti rivolgi?</label>
+   <textarea id="audience" autocomplete="off" spellcheck="false" rows="2" placeholder="A chi vuole iniziare a dipingere."></textarea>
+   <label for="ideas">Idee, materiali e passaggi</label>
+   <textarea id="ideas" autocomplete="off" spellcheck="false" rows="4" placeholder="Tre foto, dal primo schizzo al dettaglio finale."></textarea>
+   <label for="limits">Vincoli, crediti e consensi</label>
+   <p class="small" id="limitsHelp">Indica i controlli da fare senza inserire nomi o dati riservati.</p>
+   <textarea id="limits" aria-describedby="limitsHelp" autocomplete="off" spellcheck="false" rows="2" placeholder="Verificare il permesso di usare la musica."></textarea>
+   <label for="visual">Leggibilità e descrizioni delle immagini</label>
+   <p class="small" id="visualHelp">Annota contrasto, dimensione del testo e possibili testi alternativi da confrontare con le immagini.</p>
+   <textarea id="visual" aria-describedby="visualHelp" autocomplete="off" spellcheck="false" rows="3" placeholder="Una pennellata verde attraversa un foglio bianco."></textarea>
+   <label for="audio">Audio e sottotitoli</label>
+   <textarea id="audio" autocomplete="off" spellcheck="false" rows="2" placeholder="Rivedere i sottotitoli. Se non c’è audio, segnalarlo."></textarea>
+  </div>
+  <div class="actions">
+   <button id="review" type="button" class="primary">Rileggi la scheda</button>
+   <button id="clear" type="button" class="danger" aria-expanded="false" aria-controls="confirm">Svuota i campi</button>
+  </div>
+  <div class="confirm" id="confirm" hidden>
+   <p>Vuoi eliminare tutti gli appunti da questa pagina? Se non li hai salvati, andranno persi.</p>
+   <div class="actions">
+    <button id="cancel" type="button">Annulla</button>
+    <button id="erase" class="danger" type="button">Sì, elimina gli appunti</button>
+   </div>
+  </div>
+  <p id="resetStatus" class="feedback" role="status"></p>
+ </section>
+ <section id="preview" class="panel" aria-labelledby="previewTitle" tabindex="-1">
+  <h2 id="previewTitle">La tua scheda</h2>
+  <p class="small">Controlla i punti aperti prima di passare il testo a una persona o a un assistente IA.</p>
+  <label for="result">Anteprima in sola lettura</label>
+  <textarea readonly id="result" autocomplete="off" rows="20" spellcheck="false"></textarea>
+  <div class="actions">
+   <button type="button" class="primary" id="copy">Copia la scheda</button>
+   <button type="button" id="save">Scarica TXT</button>
+   <button type="button" id="print">Stampa</button>
+  </div>
+  <p id="status" role="status" class="feedback"></p>
+  <a href="#edit" class="return">Torna ai campi</a>
+  <div class="notice">
+   <strong>Il testo rimane sotto il tuo controllo</strong>
+   <p class="small">La pagina funziona offline, non contiene IA e non invia o salva automaticamente i dati. La dettatura segue le impostazioni del dispositivo. Prima di chiudere, conserva la scheda con «Scarica TXT» oppure copiala dove preferisci.</p>
+  </div>
+ </section>
+ <pre id="paper" aria-hidden="true"></pre>
+</main>
+<footer class="small">Autonomia 360 &nbsp; / &nbsp; Scheda per contenuti social · R2</footer>
+</div>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const keys = ["format","goal","audience","ideas","limits","visual","audio"];
+const example = ["Carosello","Raccontare come un colore cambia su carte diverse.","Chi vuole provare la pittura con poche risorse.","Tre slide. Una pennellata su carta liscia, una su carta ruvida e le due prove affiancate.","Usare solo immagini del proprio lavoro. Verificare che non siano visibili nomi o firme altrui.","Titoli grandi e scuri. Prima immagine da verificare — Una striscia di colore verde su carta bianca liscia.","Senza audio."];
+const getValues = () => keys.map(k=>el(k).value.trim());
+const filled = () => keys.some(k=>el(k).value.length>0);
+const draft = values => {
+  const [format,goal,audience,ideas,limits,visual,audio] = values;
+  const tip = {
+   "Carosello":"Verifica l’ordine delle slide e descrivi ogni immagine.",
+   "Reel":"Rivedi il video senza audio. Controlla accuratezza e tempi dei sottotitoli.",
+   "Post":"Confronta l’immagine con la didascalia e il testo alternativo."
+  }[format] || "Controlla che il contenuto si capisca anche su uno schermo piccolo.";
+  return [
+   "SCHEDA SOCIAL  /  "+(format || "Formato da scegliere"),
+   "OBIETTIVO\n"+(goal || "Che cosa vuoi raccontare?"),
+   "PUBBLICO\n"+(audience || "A chi ti rivolgi?"),
+   "IDEE E MATERIALI\n"+(ideas || "Quali passaggi e materiali servono?"),
+   "VINCOLI, CREDITI E CONSENSI\n"+(limits || "Verificare diritti, crediti e consensi pertinenti."),
+   "LEGGIBILITÀ E TESTI ALTERNATIVI\n"+(visual || "Verificare contrasto, dimensioni e descrizioni delle immagini."),
+   "AUDIO E SOTTOTITOLI\n"+(audio || "Se c’è audio, rivedere i sottotitoli e segnalare i suoni utili."),
+   "PRIMA DI PUBBLICARE\n"+tip+"\nVerifica tutte le descrizioni sul materiale finale."
+  ].join("\n\n");
+};
+function refresh(){
+ const text = draft(getValues());
+ el("result").value = text;
+ el("paper").textContent = text;
+ el("status").textContent = "";
+ el("sampleStatus").textContent = "";
+ el("resetStatus").textContent = "";
+ toggleReset(false);
+}
+function toggleReset(show){
+ el("confirm").hidden = !show;
+ el("clear").setAttribute("aria-expanded",String(show));
+}
+function selectText(){
+ el("result").focus();
+ el("result").select();
+ el("result").setSelectionRange(0,el("result").value.length);
+}
+el("inputs").addEventListener("input",refresh);
+el("format").addEventListener("change",refresh);
+el("sample").onclick = ()=>{
+ if(filled()){
+  el("sampleStatus").textContent = "Ho conservato i tuoi appunti. L’esempio si può caricare solo quando tutti i campi sono vuoti.";
+  return;
+ }
+ keys.forEach((k,i)=>el(k).value = example[i]);
+ refresh();
+ el("sampleStatus").textContent = "Esempio inventato caricato. Puoi cambiare i campi o passare all’anteprima.";
+};
+el("review").onclick = ()=>el("preview").focus();
+el("clear").onclick = ()=>{
+ if(!filled()){el("resetStatus").textContent = "I campi sono già vuoti.";return;}
+ toggleReset(true);
+ el("cancel").focus();
+};
+el("cancel").onclick = ()=>{toggleReset(false);el("clear").focus();};
+el("erase").onclick = ()=>{
+ keys.forEach(k=>el(k).value="");
+ refresh();
+ el("format").focus();
+ el("resetStatus").textContent = "Campi svuotati.";
+};
+el("copy").onclick = async ()=>{
+ const current = el("result").value;
+ try{
+  await navigator.clipboard.writeText(current);
+  if(current === el("result").value)el("status").textContent = "Scheda copiata.";
+ }catch{
+  selectText();
+  el("status").textContent = "Copia automatica non disponibile. Usa Ctrl+C, ⌘C o «Copia» nel menu del testo selezionato.";
+ }
+};
+el("save").onclick = ()=>{
+ try{
+  const a = document.createElement("a");
+  if(!("download" in a)) throw new Error();
+  const url = URL.createObjectURL(new Blob([el("result").value+"\n"],{type:"text/plain;charset=utf-8"}));
+  a.href = url;
+  a.download = "scheda-social.txt";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),20000);
+  el("status").textContent = "Download richiesto. Se il file non compare tra i download, usa «Copia la scheda».";
+ }catch{
+  selectText();
+  el("status").textContent = "Download non disponibile. Copia il testo selezionato in un documento.";
+ }
+};
+el("print").onclick = ()=>window.print();
+window.addEventListener("pageshow",refresh);
+refresh();
+</script>
+</body>
+</html>

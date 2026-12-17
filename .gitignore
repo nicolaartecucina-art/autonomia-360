@@ -1,0 +1,11 @@
+# File locali comuni: questo elenco non controlla il contenuto dei documenti.
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+*.swo
+*.log
+.env
+.env.*
